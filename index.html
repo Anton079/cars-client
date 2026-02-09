@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionare Parc Auto</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Gestionare Parc Auto</h1>
+            <p>Administrează flota de vehicule</p>
+        </div>
+
+        <div class="content">
+            <!-- Statistici -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Mașini</h3>
+                    <div class="value">6</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active</h3>
+                    <div class="value">4</div>
+                </div>
+                <div class="stat-card">
+                    <h3>În Service</h3>
+                    <div class="value">1</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Inactive</h3>
+                    <div class="value">1</div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button class="btn btn-primary" id="btn-add">
+                    ➕ Adaugă Mașină Nouă
+                </button>
+                <button class="btn btn-secondary" id="btn-reset">
+                    🔄 Resetează Filtre
+                </button>
+            </div>
+
+            <!-- Filtre și Sortare -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="filter-numar">Număr Înmatriculare</label>
+                    <input type="text" id="filter-numar" placeholder="Ex: B123ABC">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-marca">Marcă</label>
+                    <input type="text" id="filter-marca" placeholder="Ex: BMW">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-model">Model</label>
+                    <input type="text" id="filter-model" placeholder="Ex: X5">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-combustibil">Combustibil</label>
+                    <select id="filter-combustibil">
+                        <option value="">Toate</option>
+                        <option value="Benzina">Benzină</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Hibrid">Hibrid</option>
+                        <option value="Electric">Electric</option>
+                        <option value="GPL">GPL</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">Toate</option>
+                        <option value="Activ">Activ</option>
+                        <option value="Inactiv">Inactiv</option>
+                        <option value="Service">Service</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-an-min">An Minim</label>
+                    <input type="number" id="filter-an-min" placeholder="Ex: 2015">
+                </div>
+            </div>
+
+            <!-- Tabel -->
+            <div class="table-container">
+                <table id="masini-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-column="numar">Nr. Înmatriculare</th>
+                            <th class="sortable" data-column="marca">Marcă</th>
+                            <th class="sortable" data-column="model">Model</th>
+                            <th class="sortable" data-column="an">An</th>
+                            <th class="sortable" data-column="culoare">Culoare</th>
+                            <th class="sortable" data-column="km">Kilometraj</th>
+                            <th class="sortable" data-column="combustibil">Combustibil</th>
+                            <th class="sortable" data-column="status">Status</th>
+                            <th>Acțiuni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cars-list">
+                        <!-- <tr>
+                            <td><strong>B123ABC</strong></td>
+                            <td>BMW</td>
+                            <td>X5</td>
+                            <td>2020</td>
+                            <td>Negru</td>
+                            <td>45,000 km</td>
+                            <td>Diesel</td>
+                            <td><span class="status-badge status-activ">Activ</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CJ456DEF</strong></td>
+                            <td>Mercedes-Benz</td>
+                            <td>Sprinter</td>
+                            <td>2019</td>
+                            <td>Alb</td>
+                            <td>120,000 km</td>
+                            <td>Diesel</td>
+                            <td><span class="status-badge status-service">Service</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>TM789GHI</strong></td>
+                            <td>Dacia</td>
+                            <td>Duster</td>
+                            <td>2021</td>
+                            <td>Gri</td>
+                            <td>30,000 km</td>
+                            <td>GPL</td>
+                            <td><span class="status-badge status-activ">Activ</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>IS321JKL</strong></td>
+                            <td>Volkswagen</td>
+                            <td>Passat</td>
+                            <td>2018</td>
+                            <td>Albastru</td>
+                            <td>95,000 km</td>
+                            <td>Benzina</td>
+                            <td><span class="status-badge status-activ">Activ</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>B654MNO</strong></td>
+                            <td>Tesla</td>
+                            <td>Model 3</td>
+                            <td>2022</td>
+                            <td>Roșu</td>
+                            <td>15,000 km</td>
+                            <td>Electric</td>
+                            <td><span class="status-badge status-activ">Activ</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>CT987PQR</strong></td>
+                            <td>Ford</td>
+                            <td>Transit</td>
+                            <td>2017</td>
+                            <td>Alb</td>
+                            <td>180,000 km</td>
+                            <td>Diesel</td>
+                            <td><span class="status-badge status-inactiv">Inactiv</span></td>
+                            <td class="actions">
+                                <button class="btn btn-warning btn-sm">✏️ Editează</button>
+                                <button class="btn btn-danger btn-sm">🗑️ Șterge</button>
+                            </td>
+                        </tr> -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adaugă/Editează Mașină -->
+    <div class="form-modal" id="modal-form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Adaugă Mașină Nouă</h2>
+            </div>
+            <form id="masina-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="numar">Număr Înmatriculare *</label>
+                        <input type="text" id="numar" required placeholder="Ex: B123ABC">
+                    </div>
+                    <div class="form-group">
+                        <label for="marca">Marcă *</label>
+                        <input type="text" id="marca" required placeholder="Ex: BMW">
+                    </div>
+                    <div class="form-group">
+                        <label for="model">Model *</label>
+                        <input type="text" id="model" required placeholder="Ex: X5">
+                    </div>
+                    <div class="form-group">
+                        <label for="an">An Fabricație *</label>
+                        <input type="number" id="an" required min="1900" max="2025" placeholder="Ex: 2020">
+                    </div>
+                    <div class="form-group">
+                        <label for="culoare">Culoare</label>
+                        <input type="text" id="culoare" placeholder="Ex: Negru">
+                    </div>
+                    <div class="form-group">
+                        <label for="km">Kilometraj (km)</label>
+                        <input type="number" id="km" min="0" placeholder="Ex: 50000">
+                    </div>
+                    <div class="form-group">
+                        <label for="combustibil">Tip Combustibil *</label>
+                        <select id="combustibil" required>
+                            <option value="">Selectează</option>
+                            <option value="Benzina">Benzină</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hibrid">Hibrid</option>
+                            <option value="Electric">Electric</option>
+                            <option value="GPL">GPL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" required>
+                            <option value="">Selectează</option>
+                            <option value="Activ">Activ</option>
+                            <option value="Inactiv">Inactiv</option>
+                            <option value="Service">Service</option>
+                        </select>
+                    </div>
+                    <!-- <div class="form-group">
+                        <label for="data-achizitie">Data Achiziției</label>
+                        <input type="date" id="data-achizitie">
+                    </div>
+                    <div class="form-group">
+                        <label for="pret">Preț Achiziție (RON)</label>
+                        <input type="number" id="pret" min="0" step="0.01" placeholder="Ex: 25000">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="observatii">Observații</label>
+                        <textarea id="observatii" placeholder="Adaugă notițe suplimentare..."></textarea>
+                    </div> -->
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel">Anulează</button>
+                    <button type="submit" class="btn" id="btn-success">💾 Salvează</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src ="js/data.js"></script>
+    <script src ="js/functions.js"></script>
+    <script src ="js/app.js"></script>
+
+</body>
+</html>
