@@ -146,17 +146,14 @@ function updateCar(id, data){
     let poz = getPositionById(id);
     if(poz === -1) return;
 
-    masini[poz].numar = data.numar;
-    masini[poz].marca = data.marca;
+    masini[poz].registrationNumber = data.registrationNumber;
+    masini[poz].brand = data.brand;
     masini[poz].model = data.model;
-    masini[poz].an = data.an;
-    masini[poz].culoare = data.culoare;
+    masini[poz].year = data.year;
+    masini[poz].color = data.color;
     masini[poz].km = data.km;
-    masini[poz].combustibil = data.combustibil;
+    masini[poz].fuel = data.fuel;
     masini[poz].status = data.status;
-    masini[poz].dataAchizitie = data.dataAchizitie;
-    masini[poz].pret = data.pret;
-    masini[poz].observatii = data.observatii;
 }
 
 function deleteCar(id){

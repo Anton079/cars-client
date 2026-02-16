@@ -39,9 +39,12 @@ modal.addEventListener("click", (e) => {
 btnSuccess.addEventListener("click", async (e) => {
     e.preventDefault();
 
+    
+
     const data = getCarData();
 
     console.log(data);
+    console.log()
 
     let resp=await createCar(data);
 
@@ -73,32 +76,3 @@ tbody.addEventListener("click", (e) => {
     }
 });
 
-filtruSection.addEventListener("input" ,() => {
-    allFilter();
-})
-
-function allFilter(){
-
-    let arr = masini;
-
-    if(filterNumarInpt.value.length>0) arr = filterByNumar(arr, filterNumarInpt.value);
-    if(filterMarcaInpt.value) arr = filterByMarca(arr, filterMarcaInpt.value);
-    if(filterModelInpt.value) arr = filterByModel(arr, filterModelInpt.value);
-    if(filterCombustibilInpt.value) arr = filterByCombustibil(arr, filterCombustibilInpt.value);
-    if(filterStatusInpt.value) arr= filterByStatus(arr, filterStatusInpt.value);
-    if(filterAnMinInpt.value) arr= filterByMinAn(arr, filterAnMinInpt.value);
-
-    attachData(arr);
-}
-
-filtruSection.addEventListener("click", () =>{
-
-    filterNumar = "";
-    filterMarca = "";
-    filterModel = "";
-    filterCombustibil = "";
-    filterStatus = "";
-    filterAnMin = "";
-
-    attachData(masini);
-})
